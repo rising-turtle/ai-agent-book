@@ -12,5 +12,54 @@
     "timestamp": "2025-09-14 21:14:44",
     "category": "ReAct",
     "query": "Calculate the exact compound interest on $5,000 invested at 6% annual interest rate for 30 years, compounded monthly."
+  },
+  {
+    "filename": "trajectory_20261130_233236.json",
+    "id": "20261130_233236",
+    "timestamp": "2026-11-30 23:32:36",
+    "category": "Knowledge",
+    "query": "What is the capital of France?"
+  },
+  {
+    "filename": "trajectory_20261130_233240.json",
+    "id": "20261130_233240",
+    "timestamp": "2026-11-30 23:32:40",
+    "category": "Math",
+    "query": "Calculate 25 * 4 + 10"
+  },
+  {
+    "filename": "trajectory_20261130_233244.json",
+    "id": "20261130_233244",
+    "timestamp": "2026-11-30 23:32:44",
+    "category": "Creative",
+    "query": "Write a haiku about spring"
+  },
+  {
+    "filename": "trajectory_20261130_233247.json",
+    "id": "20261130_233247",
+    "timestamp": "2026-11-30 23:32:47",
+    "category": "Reasoning",
+    "query": "If all cats are animals, and some animals are pets, can we conclude that all cats are pets?"
+  },
+  {
+    "filename": "trajectory_20261130_233251.json",
+    "id": "20261130_233251",
+    "timestamp": "2026-11-30 23:32:51",
+    "category": "Code",
+    "query": "Write a Python function to calculate factorial"
+  },
+  {
+    "filename": "trajectory_20261130_233940.json",
+    "id": "20261130_233940",
+    "timestamp": "2026-11-30 23:39:40",
+    "category": "ReAct",
+    "query": "What's the weather like in Vancouver right now?"
+  },
+  {
+    "filename": "trajectory_20261130_234027.json",
+    "id": "20261130_234027",
+    "timestamp": "2026-11-30 23:40:27",
+    "category": "ReAct",
+    "query": "Calculate the exact compound interest on $5,000 invested at 6% annual interest rate for 30 years, compounded monthly."
   }
 ]
