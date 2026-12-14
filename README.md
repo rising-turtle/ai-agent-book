@@ -7,7 +7,7 @@
 
 > 📥 **[下载 PDF / EPUB](#-电子书)**（推荐）— 推荐使用 PDF / EPUB 离线阅读，排版最佳；也可[在线阅读](https://bojieli.github.io/ai-agent-book/astro/)（支持多语言切换、章节折叠、高亮与笔记，每次推送自动更新）。
 
-**Agent = LLM + 上下文 + 工具**——本书围绕这个核心公式，用 10 章把 AI Agent 从原理讲到工程实战。全书正文、配图、**110 个配套实验**全部开源，欢迎亲手把实验跑一遍。
+**Agent = LLM + 上下文 + 工具**——本书围绕这个核心公式，用 10 章把 AI Agent 从原理讲到工程实战。全书正文、配图、**111 个配套实验**全部开源，欢迎亲手把实验跑一遍。
 
 > 📚 **姊妹篇《深入理解 AI Infra：量化分析与系统设计》已开源发布**，欢迎阅读：[github.com/bojieli/ai-infra-book](https://github.com/bojieli/ai-infra-book)
 >
@@ -15,9 +15,11 @@
 
 > 📢 **2.0 和 3.0 版变更（相较 1.4 版）**：本仓库书稿版本已由 1.4 升级为 2.0 和 3.0。2.0 和 3.0 版将原第四章中的“异步交互”部分与原第九章中关于“多模态 Agent”的内容合并，重组为新的第六章“交互：观察与动作空间的扩展”。原第六章“Agent 的评估”、第七章“模型后训练”和第八章“Agent 的持续进化”依次后移一章，现分别为第七、八、九章。
 >
+> 📢 **3.0 版（相较 2.0 版）**：沿用十章框架，但几乎每一节都重新写过，技术事实与实验记录重新核对，115 幅插图重绘。读过 2.0 版的读者，可按 **[3.0 版变更清单](docs/CHANGELOG-v3.0.md)** 决定重读哪些小节；PDF、EPUB 与在线阅读站的后记末尾也附有 3.0 版主要更新，可直接跳转到对应小节。
+>
 > 如果你看到的是旧版 PDF，建议[下载最新版 PDF](https://github.com/bojieli/ai-agent-book/releases/download/latest/AI-Agents-in-Depth-zh-CN.pdf)。新版还包含许多内容修正与调整，请以最新版为准。
 
-| 📚 **10 章** 正文，从基础到生产 | 📂 **110 个** 配套实验（含本地项目与外部复现轨道） | 🌐 **15 种** 语言：中 / 英 / 西 / 印尼 / 阿 / 繁體中文（台灣） / 俄 / 泰米尔 / 越 / 日 / 土耳其 / 韩 / 匈牙利 / 希伯来 / 葡萄牙语（巴西） |
+| 📚 **10 章** 正文，从基础到生产 | 📂 **111 个** 配套实验（含本地项目与外部复现轨道） | 🌐 **15 种** 语言：中 / 英 / 西 / 印尼 / 阿 / 繁體中文（台灣） / 俄 / 泰米尔 / 越 / 日 / 土耳其 / 韩 / 匈牙利 / 希伯来 / 葡萄牙语（巴西） |
 | :---: | :---: | :---: |
 
 ## 📖 电子书
@@ -70,7 +72,7 @@
 | 2 | 🎯 **上下文工程** | 上下文决定能力上限：KV Cache、提示工程、Agent Skills、上下文压缩 | [读](book/chapter2.md) | [10](chapter2/README.md) |
 | 3 | 📚 **用户记忆和知识库** | 跨会话记住用户、接入外部知识：用户记忆、RAG、结构化索引、知识图谱 | [读](book/chapter3.md) | [12](chapter3/README.md) |
 | 4 | 🛠️ **工具** | 工具是 Agent 的双手：MCP 协议、感知/执行/协作三类工具与主动工具发现 | [读](book/chapter4.md) | [5](chapter4/README.md) |
-| 5 | 💻 **Coding Agent 与通用 Agent** | 代码是「能创造新工具的工具」，生产级 Coding Agent 全景 | [读](book/chapter5.md) | [16](chapter5/README.md) |
+| 5 | 💻 **Coding Agent 与通用 Agent** | 代码是「能创造新工具的工具」，生产级 Coding Agent 全景 | [读](book/chapter5.md) | [17](chapter5/README.md) |
 | 6 | 🎙️ **交互：观察与动作空间的扩展** | 从模态与时序两个维度扩展 Agent 的观察与动作空间：异步与事件驱动、语音交互、Computer Use 和机器人操作 | [读](book/chapter6.md) | [15](chapter6/README.md) |
 | 7 | 🎯 **Agent 的评估** | 把表现变成可比较信号：评估环境、指标、统计显著性、评估驱动选型 | [读](book/chapter7.md) | [14](chapter7/README.md) |
 | 8 | 🧠 **模型后训练** | 预训练/SFT/RL 三阶段：何时选 SFT、何时选 RL，工具调用内化、样本效率 | [读](book/chapter8.md) | [19](chapter8/README.md) |
@@ -137,6 +139,10 @@ uv run python chapter1/context/main.py
 | **TeamoRouter** | <https://teamorouter.com/> | 一个 Key 通过 OpenAI 兼容接口访问 Claude、GPT、Gemini、DeepSeek、GLM、Kimi、Qwen 等模型，按量预付，支持银行卡、微信、支付宝和 USDT | 全球 |
 | **Straitly** | <https://straitly.ai/> | 一个 Key 通过 OpenAI 兼容接口访问 100+ 模型（Claude、GPT、Gemini、Grok、DeepSeek 等），按 token 预付费，无订阅 | 全球 |
 | **LLMTR** | <https://llmtr.com/> | 一个 Key 通过 OpenAI 兼容接口访问多个厂商的模型（Qwen、Mistral 等），按 token 预付费 | 全球 |
+| **Morse** | <https://trymorse.ai/inference> | 一个 Key 通过 OpenAI 兼容接口访问 DeepSeek、GLM、Qwen、Kimi、Gemma 等开源权重模型 | 全球 |
+| **Impact Relay** | <https://impact-relay.com/> | 一个 Key 通过 OpenAI 兼容接口访问 GPT、Claude、Gemini、Grok 等模型，另有免费模型，按 token 预付费 | 全球 |
+| **TopxAI** | <https://api.topxai.xyz/> | 一个 Key 通过 OpenAI 兼容接口访问 TopxAI 的模型（topx-pip、topx-arc、topx-orb），预付余额或月度套餐 | 全球 |
+| **Lunomi** | <https://lunomi.io/> | 通过 OpenAI 兼容接口访问开源权重模型（DeepSeek V4.1 Flash、Qwen4 35B-A3B 的无审查版本），按量预付费 | 全球 |
 | **Krill AI** | [www.krill-code.com](https://www.krill-code.com/register?invite=Q8D3L35725) | 一站式访问全球及国内主流模型（OpenAI、Claude、Gemini、Grok、Kimi、GLM、DeepSeek、Qwen、Minimax） | 全球 + 中国大陆 |
 | **OpenRouter** | <https://openrouter.ai/> | 一站式访问全球及国内主流模型（GPT、Claude、Gemini、Kimi、GLM、DeepSeek、Qwen 等） | 全球 |
 

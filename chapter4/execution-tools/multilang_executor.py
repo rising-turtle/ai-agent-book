@@ -185,14 +185,15 @@ class LanguageExecutor:
             # replacement executable would be handed cmd's arguments instead.
             process = await asyncio.create_subprocess_exec(
                 bash, '-c', command,
-                stdin=asyncio.subprocess.PIPE if stdin else None,
+                # 不能继承服务进程的 stdin：MCP stdio 模式下那是 JSON-RPC 协议流
+                stdin=asyncio.subprocess.PIPE if stdin is not None else asyncio.subprocess.DEVNULL,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 cwd=cwd,
             )
             
             # Write stdin if provided
-            if stdin and process.stdin:
+            if stdin is not None and process.stdin:
                 try:
                     process.stdin.write(stdin.encode())
                     await process.stdin.drain()
@@ -262,7 +263,8 @@ class LanguageExecutor:
         """Write additional files to tmp directory."""
         root = Path(tmp_dir).resolve()
         for filename, content in files.items():
-            if not content or "IGNORE_THIS_FILE" in filename:
+            # 空字符串是合法内容（如 __init__.py、空输入文件），只跳过 None
+            if content is None or "IGNORE_THIS_FILE" in filename:
                 continue
 
             # 文件名来自模型，必须留在临时目录内（拒绝 ../ 和绝对路径）

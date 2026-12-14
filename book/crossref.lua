@@ -1,3 +1,5 @@
+local chapter_links = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', 'book_chapter_links.lua'}))
+
 -- crossref.lua — internal cross-reference links for the book.
 --
 -- Keeps the existing manual numbering (图N-M, 第N章) but turns every in-text
@@ -47,6 +49,8 @@ local function linkify(text)
 end
 
 return {
+  { Pandoc = chapter_links.collect },
+  { Link = chapter_links.Link },
   {
     traverse = 'topdown',
 
@@ -87,5 +91,5 @@ return {
         return linkify(el.text)
       end
     end,
-  }
+  },
 }

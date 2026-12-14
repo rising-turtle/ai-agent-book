@@ -90,7 +90,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/Library/Fonts
-          key: fonts-${{ runner.os }}-${{ runner.arch }}-v4-${{ hashFiles('.github/scripts/install_apple_fonts.sh') }}
+          key: fonts-${{ runner.os }}-${{ runner.arch }}-v5-${{ hashFiles('.github/scripts/install_apple_fonts.sh') }}
 
       # The MacTeX tree is installed by a root pkg into /usr/local/texlive, so it
       # can't be extracted straight back as the runner user. Cache a tarball
@@ -140,7 +140,7 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: '1'
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
         run: |
-          brew install --cask font-dejavu font-noto-sans-cjk-sc font-noto-sans-cjk-tc font-noto-serif-tamil font-amiri font-noto-naskh-arabic font-noto-sans-arabic
+          brew install --cask font-dejavu font-noto-sans-cjk-sc font-noto-sans-cjk-tc font-noto-serif-tamil font-noto-sans-tamil font-noto-sans-hebrew font-amiri font-noto-naskh-arabic font-noto-sans-arabic
           brew install --cask font-noto-sans-cjk-jp || true
           brew install --cask font-noto-serif-cjk-jp || brew install --cask font-noto-serif-cjk || true
           brew install --cask font-noto-sans-cjk-kr
@@ -153,6 +153,15 @@ jobs:
       # another CJK font in SVG figures; the fontconfig backend picks them up.
       - name: Refresh font cache
         run: fc-cache -f
+
+      # The CJK editions outline figure text before pandoc converts each figure
+      # (scripts/i18n/outline_svg.py); it needs fontTools, which the runner's
+      # Homebrew Python does not ship and will not pip-install into.
+      - name: Set up figure tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/figure-tools"
+          "$RUNNER_TEMP/figure-tools/bin/python" -m pip install --quiet fonttools
+          echo "BOOK_PYTHON=$RUNNER_TEMP/figure-tools/bin/python" >> "$GITHUB_ENV"
 
       # Each language is built in its own background job so the XeLaTeX
       # passes run concurrently instead of back-to-back. Output is captured per
@@ -227,8 +236,8 @@ jobs:
           grep -q SourceHanSans /tmp/zh-fonts.txt
 
       - name: Verify traditional Chinese figure fonts
-        if: github.ref == 'refs/heads/main'
-        run: python3 .github/scripts/verify_pdf_fonts.py "book-zhtw/深入理解-AI-Agent-李博杰-v3.0-zhtw.pdf"
+        if: inputs.edition == 'zh-TW' || github.ref == 'refs/heads/main'
+        run: python3 .github/scripts/verify_pdf_fonts.py "book-zhtw/深入理解-AI-Agent-李博杰-v3.0-zhtw.pdf" --outlined-dir book-zhtw/build/outlined/images/revised
 
       - name: Install Chinese reader-copy renderer
         if: github.ref == 'refs/heads/main' || inputs.edition == 'all' || inputs.edition == 'zh-CN'
